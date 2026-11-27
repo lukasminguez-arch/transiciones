@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Efectos CSS</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #3A1C71;
+            margin-bottom: 40px;
+        }
+
+        .columna-principal {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .fila {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            gap: 35px;
+        }
+
+        .vista-previa {
+            width: 220px;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #fafafa;
+            border: 1px dashed #ccc;
+            border-radius: 8px;
+            flex-shrink: 0;
+            padding: 15px;
+        }
+
+        .explicacion {
+            flex: 1;
+        }
+
+        .explicacion h3 {
+            margin: 0 0 8px 0;
+            color: #3A1C71;
+        }
+
+        .explicacion p {
+            margin: 0;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        code {
+            background-color: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        
+        .img-demo {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+   
+        .circle {
+            border-radius: 50%;
+            border: 3px solid #3A1C71;
+        }
+        .circle:hover {
+            transform: scale(3);
+        }
+
+        /* 2. SKEW */
+        .cube {
+            border-radius: 20%;
+            border: 3px solid #D76D77;
+        }
+        .cube:hover {
+            transform: skew(20deg);
+        }
+
+    
+        .cone {
+            border-radius: 12px;
+            border: 3px solid #3A1C71;
+        }
+        .cone:hover {
+            transform: rotate(45deg);
+        }
+
+        .nada {
+            border-radius: 10%;
+            border: 3px solid #D76D77;
+            transform-origin: right top;
+        }
+        .nada:hover {
+            transform: rotate(90deg);
+        }
+
+        .shadow {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(315deg, grey 0%, #b0b0b0 74%);
+        }
+        .circle-move {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .circle-move:hover {
+            transform: translate(20px, -20px);
+        }
+
+        a:link {
+            color: hotpink;
+        }
+        a:visited {
+            color: Tomato;
+        }
+        a:hover {
+            background-color: PaleGoldenRod;
+        }
+        p:not(.maravillas) {
+            color: lightsalmon;
+        }
+        .container div:nth-child(1) {
+            color: lightseagreen;
+        }
+
+      
+        .vista-previa-alicia div::before {
+            content: "Hola  ";
+            color: red;
+        }
+        .vista-previa-alicia div::after {
+            content: "  Adios";
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Ejemplos de Funciones y Selectores CSS</h1>
+
+    <div class="columna-principal">
+
+        <div class="fila">
+            <div class="vista-previa">
+                <img src="img/images.jpg" alt="Ejemplo Scale" class="img-demo circle">
+            </div>
+            <div class="explicacion">
+                <h3 class="maravillas">1. Escala</h3>
+                <p class="maravillas">Recorta la imagen en círculo con <code>border-radius: 50%</code>. Al pasar el ratón por encima (<code>:hover</code>), la imagen aumenta su tamaño un 50% (1.5 veces su tamaño original).</p>
+            </div>
+        </div>
+
+
+        <div class="fila">
+            <div class="vista-previa">
+                <img src="img/images.jpg" alt="Ejemplo Skew" class="img-demo cube">
+            </div>
+            <div class="explicacion">
+                <h3>2. Inclinación</h3>
+                <p class="maravillas">Redondea las esquinas de la imagen con <code>border-radius: 20%</code>. Al pasar el cursor, inclina y deforma la fotografía 20 grados sobre su eje horizontal.</p>
+            </div>
+        </div>
+
+
+        <div class="fila">
+            <div class="vista-previa">
+                <img src="img/images.jpg" alt="Ejemplo Rotate" class="img-demo cone">
+            </div>
+            <div class="explicacion">
+                <h3>3. Rotación </code></h3>
+                <p class="maravillas">Al pasar el ratón sobre la imagen, esta gira 45 grados en el sentido de las agujas del reloj tomando su centro como punto de giro.</p>
+            </div>
+        </div>
+
+        <div class="fila">
+            <div class="vista-previa">
+                <img src="img/images.jpg" alt="Ejemplo Transform Origin" class="img-demo nada">
+            </div>
+            <div class="explicacion">
+                <h3>4. Punto de Origen</h3>
+                <p class="maravillas">Cambia el eje de rotación de la imagen a su esquina superior derecha. Al hacer <code>:hover</code>, la foto gira 90 grados colgando desde esa esquina.</p>
+            </div>
+        </div>
+
+        <!-- FILA 5: TRANSLATE -->
+        <div class="fila">
+            <div class="vista-previa">
+                <div class="shadow">
+                    <img src="img/images.jpg" alt="Ejemplo Translate" class="circle-move">
+                </div>
+            </div>
+            <div class="explicacion">
+                <h3>5. Desplazamiento </h3>
+                <p class="maravillas">Al pasar el ratón, la imagen se desplaza 20px a la derecha y 20px hacia arriba, dejando al descubierto el círculo gris inferior que actúa como sombra.</p>
+            </div>
+        </div>
+
+        <div class="fila">
+            <div class="vista-previa">
+                <a href="">Alicia</a>
+                <p class="maravillas">Este es un párrafo de prueba.</p>
+                <p>Este es otro párrafo de prueba.</p>
+                <div class="container">
+                    <div class="caja">Caja 1</div>
+                    <div class="caja">Caja 2</div>
+                </div>
+            </div>
+            <div class="explicacion">
+                <h3>6. Enlaces y Pseudoclases</h3>
+                <p class="maravillas">
+                    • <strong>Enlaces:</strong> Cambian de color según su estado (<code>:link</code> rosa, <code>:visited</code> tomate, <code>:hover</code> fondo amarillo).<br>
+                    • <strong><code>p:not(.maravillas)</code>:</strong> Pinta de salmón todos los párrafos <em>excepto</em> el que tiene la clase "maravillas".<br>
+                    • <strong><code>div:nth-child(1)</code>:</strong> Selecciona y colorea únicamente el primer elemento hijo (Caja 1).
+                </p>
+            </div>
+        </div>
+
+       
+        <div class="fila">
+            <div class="vista-previa vista-previa-alicia">
+                <div>Alicia</div>
+            </div>
+            <div class="explicacion">
+                <h3>7. Pseudoelementos</h3>
+                <p class="maravillas">Inserta contenido decorativo desde CSS sin escribirlo en el HTML. Añade la palabra <strong>"Hola"</strong> en rojo antes de "Alicia" y la palabra <strong>"Adios"</strong> en rojo después.</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
